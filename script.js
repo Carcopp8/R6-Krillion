@@ -26,7 +26,6 @@ document
 .getElementById("particles")
 .appendChild(p);
 
-}
 const achievements = [];
 
 function unlockAchievement(name){
@@ -56,7 +55,7 @@ popup.remove();
 
 },3000);
 
-}
+
 function updateRank(){
 
 let rank =
@@ -97,6 +96,5 @@ document
 .innerText =
 rank;
 
-}
 document.body.className =
 question.category.toLowerCase();
