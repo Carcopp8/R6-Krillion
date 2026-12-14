@@ -85,3 +85,24 @@ translateY(-150px);
 }
 
 }
+.achievement{
+
+position:fixed;
+
+right:20px;
+
+top:20px;
+
+padding:20px;
+
+font-size:24px;
+
+background:gold;
+
+color:black;
+
+border-radius:10px;
+
+z-index:9999;
+
+}
