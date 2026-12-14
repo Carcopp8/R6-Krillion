@@ -98,3 +98,4 @@ rank;
 
 document.body.className =
 question.category.toLowerCase();
+}
