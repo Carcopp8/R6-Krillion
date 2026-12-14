@@ -27,3 +27,33 @@ document
 .appendChild(p);
 
 }
+const achievements = [];
+
+function unlockAchievement(name){
+
+if(
+achievements.includes(name)
+) return;
+
+achievements.push(name);
+
+const popup =
+document.createElement("div");
+
+popup.className =
+"achievement";
+
+popup.innerHTML =
+"🏆 "+name;
+
+document.body.appendChild(
+popup
+);
+
+setTimeout(()=>{
+
+popup.remove();
+
+},3000);
+
+}
