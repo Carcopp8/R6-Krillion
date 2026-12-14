@@ -57,3 +57,44 @@ popup.remove();
 },3000);
 
 }
+function updateRank(){
+
+let rank =
+"Copper Researcher";
+
+if(score >= 100)
+rank =
+"Bronze Analyst";
+
+if(score >= 200)
+rank =
+"Silver Strategist";
+
+if(score >= 300)
+rank =
+"Gold Operator";
+
+if(score >= 400)
+rank =
+"Platinum Operator";
+
+if(score >= 500)
+rank =
+"Diamond Specialist";
+
+if(score >= 650)
+rank =
+"Champion";
+
+if(score >= 750)
+rank =
+"One In A Krillion";
+
+document
+.getElementById(
+"playerRank"
+)
+.innerText =
+rank;
+
+}
