@@ -8,9 +8,8 @@ text-shadow:
 0 0 20px #00ffff,
 0 0 40px #00ffff;
 
-}
 
-#menu{
+#menu
 
 width:900px;
 
@@ -26,7 +25,6 @@ border-radius:25px;
 
 text-align:center;
 
-}
 
 #rankDisplay{
 
@@ -36,8 +34,8 @@ margin-bottom:20px;
 
 color:#00ffff;
 
-}
-#particles{
+
+#particles
 
 position:fixed;
 
@@ -51,9 +49,8 @@ overflow:hidden;
 
 z-index:-1;
 
-}
 
-.particle{
+.particle
 
 position:absolute;
 
@@ -66,25 +63,23 @@ animation:
 floatParticle
 linear infinite;
 
-}
+
 
 @keyframes floatParticle{
 
-from{
+from
 
 transform:
 translateY(100vh);
 
-}
 
-to{
+
+to
 
 transform:
 translateY(-150px);
 
-}
 
-}
 .achievement{
 
 position:fixed;
@@ -105,8 +100,8 @@ border-radius:10px;
 
 z-index:9999;
 
-}
-.attackers{
+
+.attackers
 
 background:
 linear-gradient(
@@ -116,9 +111,9 @@ linear-gradient(
 #00ccff
 );
 
-}
 
-.defenders{
+
+.defenders
 
 background:
 linear-gradient(
@@ -128,9 +123,9 @@ linear-gradient(
 #ff2222
 );
 
-}
 
-.maps{
+
+.maps
 
 background:
 linear-gradient(
@@ -140,7 +135,6 @@ linear-gradient(
 #00aa00
 );
 
-}
 
 .esports{
 
