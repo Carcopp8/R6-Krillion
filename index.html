@@ -1,145 +1,305 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rainbow Krillion</title>
+
 <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
 body{
-    font-family:Arial,sans-serif;
-    text-align:center;
-    background:#121212;
+    font-family:Segoe UI,sans-serif;
     color:white;
-    padding:20px;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0b1220,#13233a,#0f172a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
+
 .card{
-    max-width:700px;
-    margin:auto;
-    background:#222;
-    padding:20px;
-    border-radius:12px;
+    width:900px;
+    max-width:95%;
+    background:rgba(0,0,0,.6);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(10px);
 }
+
+h1{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.question{
+    font-size:28px;
+    text-align:center;
+    margin:20px 0;
+}
+
 input{
-    width:300px;
-    padding:10px;
-    font-size:18px;
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:none;
+    font-size:20px;
 }
+
 button{
-    padding:10px 20px;
-    font-size:18px;
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#2f86ff;
+    color:white;
+    font-size:20px;
     cursor:pointer;
 }
+
 #result{
     margin-top:20px;
+    text-align:center;
     font-size:24px;
+}
+
+.score{
+    margin-top:15px;
+    text-align:center;
+    font-size:18px;
+}
+
+.timer{
+    height:12px;
+    background:#333;
+    border-radius:50px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.fill{
+    height:100%;
+    width:100%;
+    background:lime;
+    transition:.1s;
 }
 </style>
 </head>
 <body>
 
-<h1>🌟 Rainbow Krillion 🌟</h1>
 <div class="card">
-    <h2 id="question"></h2>
 
-    <input id="answer" placeholder="Type answer here">
-    <br><br>
+<h1>🌟 Rainbow Krillion 🌟</h1>
 
-    <button onclick="submitAnswer()">Submit</button>
+<div class="timer">
+<div class="fill" id="fill"></div>
+</div>
 
-    <div id="result"></div>
+<div class="question" id="question"></div>
 
-    <h3>Score: <span id="score">0</span></h3>
+<input id="answer" placeholder="Enter a niche answer...">
+
+<button onclick="submitAnswer()">
+Submit
+</button>
+
+<div id="result"></div>
+
+<div class="score">
+Score:
+<span id="score">0</span>
+</div>
+
 </div>
 
 <script>
 
-const questions = [
+const QUESTION_BANK = [
+
 {
 prompt:"Name a Rainbow Six Siege attacker",
 answers:{
-ash:10,
-thermite:15,
-sledge:20,
-buck:30,
-grim:60,
-sens:100
+ash:{pts:10,tier:"🫧 Plankton"},
+thermite:{pts:15,tier:"🫧 Plankton"},
+ace:{pts:30,tier:"🐟 Schooler"},
+zero:{pts:60,tier:"🦑 Rare"},
+grim:{pts:85,tier:"🏮 Deep Cut"},
+sens:{pts:100,tier:"🌟 One in a Krillion"},
+ram:{pts:100,tier:"🌟 One in a Krillion"}
 }
 },
+
 {
 prompt:"Name a Rainbow Six Siege defender",
 answers:{
-doc:10,
-rook:15,
-jager:20,
-smoke:30,
-thunderbird:60,
-fenrir:100
+doc:{pts:10,tier:"🫧 Plankton"},
+rook:{pts:15,tier:"🫧 Plankton"},
+smoke:{pts:30,tier:"🐟 Schooler"},
+fenrir:{pts:85,tier:"🏮 Deep Cut"},
+thunderbird:{pts:60,tier:"🦑 Rare"},
+tubarão:{pts:100,tier:"🌟 One in a Krillion"}
 }
 },
+
 {
-prompt:"Name a Ranked Map",
+prompt:"Name a ranked map",
 answers:{
-oregon:10,
-clubhouse:15,
-bank:20,
-border:40,
-lair:80,
-nighthaven:100
+oregon:{pts:10,tier:"🫧 Plankton"},
+clubhouse:{pts:15,tier:"🫧 Plankton"},
+border:{pts:30,tier:"🐟 Schooler"},
+bank:{pts:30,tier:"🐟 Schooler"},
+lair:{pts:85,tier:"🏮 Deep Cut"},
+nighthaven:{pts:100,tier:"🌟 One in a Krillion"}
+}
+},
+
+{
+prompt:"Name a defender gadget",
+answers:{
+barbedwire:{pts:10,tier:"🫧 Plankton"},
+camera:{pts:15,tier:"🫧 Plankton"},
+electroclaw:{pts:60,tier:"🦑 Rare"},
+prisma:{pts:85,tier:"🏮 Deep Cut"},
+konastation:{pts:100,tier:"🌟 One in a Krillion"}
+}
+},
+
+{
+prompt:"Name a weapon with Black Ice",
+answers:{
+mp5:{pts:10,tier:"🫧 Plankton"},
+r4c:{pts:20,tier:"🐟 Schooler"},
+ak12:{pts:30,tier:"🐟 Schooler"},
+arx200:{pts:85,tier:"🏮 Deep Cut"},
+tcsg12:{pts:100,tier:"🌟 One in a Krillion"}
 }
 }
+
 ];
 
+let questions=[];
 let current=0;
 let score=0;
 
+function shuffle(arr){
+return [...arr].sort(()=>Math.random()-0.5);
+}
+
+questions = shuffle(QUESTION_BANK).slice(0,7);
+
+const questionEl=document.getElementById('question');
+const resultEl=document.getElementById('result');
+
 function loadQuestion(){
-document.getElementById("question").innerText =
+
+if(current>=questions.length){
+finishGame();
+return;
+}
+
+questionEl.textContent=
 questions[current].prompt;
-document.getElementById("answer").value="";
-document.getElementById("result").innerHTML="";
+
+document.getElementById('answer').value='';
+resultEl.innerHTML='';
+
+resetTimer();
 }
 
 function submitAnswer(){
 
-const q = questions[current];
+const q=questions[current];
 
-const answer =
-document.getElementById("answer")
+const answer=
+document.getElementById('answer')
 .value
+.trim()
 .toLowerCase()
-.trim();
+.replace(/\s/g,'');
 
 if(q.answers[answer]){
 
-let points=q.answers[answer];
+const data=q.answers[answer];
 
-score+=points;
+score+=data.pts;
 
-document.getElementById("result").innerHTML=
-"✅ Correct! +" + points + " points";
+resultEl.innerHTML=
+`
+<h2>${data.tier}</h2>
+<h3>+${data.pts} points</h3>
+`;
 
 }else{
 
-document.getElementById("result").innerHTML=
-"❌ Not in answer list";
+resultEl.innerHTML=
+`
+<h2>❌ Miss</h2>
+<h3>0 points</h3>
+`;
 }
 
-document.getElementById("score").innerText=score;
+document.getElementById('score').textContent=
+score;
 
 current++;
 
-if(current >= questions.length){
+setTimeout(loadQuestion,1800);
+}
 
-setTimeout(()=>{
-document.querySelector(".card").innerHTML=
-"<h1>🎉 Game Over</h1>" +
-"<h2>Total Score: "+score+"</h2>";
-},1000);
+function finishGame(){
 
-}else{
+let rank="Plankton";
 
-setTimeout(loadQuestion,1000);
+if(score>150) rank="Diver";
+if(score>250) rank="Scout";
+if(score>350) rank="Deep Explorer";
+if(score>500) rank="One In A Krillion";
+
+document.querySelector('.card').innerHTML=
+`
+<h1>🌟 Dive Complete 🌟</h1>
+
+<h2>Final Score: ${score}</h2>
+
+<h2>${rank}</h2>
+
+<p>Thanks for playing Rainbow Krillion</p>
+`;
+}
+
+let timer;
+let timeLeft=20;
+
+function resetTimer(){
+
+clearInterval(timer);
+
+timeLeft=20;
+
+timer=setInterval(()=>{
+
+timeLeft-=0.1;
+
+document.getElementById('fill').style.width=
+(timeLeft/20)*100+"%";
+
+if(timeLeft<=0){
+
+clearInterval(timer);
+
+current++;
+
+loadQuestion();
 
 }
+
+},100);
+
 }
 
 loadQuestion();
