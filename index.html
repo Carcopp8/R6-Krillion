@@ -1,310 +1,439 @@
+rainbow-krillion/
+│
+├── index.html
+├── style.css
+├── script.js
+├── questions.js
+│
+├── images/
+│   ├── attacker-bg.jpg
+│   ├── defender-bg.jpg
+│   ├── maps-bg.jpg
+│   ├── esports-bg.jpg
+│
+├── sounds/
+│   ├── click.mp3
+│   ├── rare.mp3
+│   ├── krillion.mp3
+│
+└── icons/
+    ├── ash.png
+    ├── thermite.png
+    ├── doc.png
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Rainbow Krillion</title>
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+<link rel="stylesheet" href="style.css">
 
-body{
-    font-family:Segoe UI,sans-serif;
-    color:white;
-    min-height:100vh;
-    background:linear-gradient(135deg,#0b1220,#13233a,#0f172a);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-.card{
-    width:900px;
-    max-width:95%;
-    background:rgba(0,0,0,.6);
-    border-radius:20px;
-    padding:30px;
-    backdrop-filter:blur(10px);
-}
-
-h1{
-    text-align:center;
-    margin-bottom:15px;
-}
-
-.question{
-    font-size:28px;
-    text-align:center;
-    margin:20px 0;
-}
-
-input{
-    width:100%;
-    padding:15px;
-    border-radius:10px;
-    border:none;
-    font-size:20px;
-}
-
-button{
-    width:100%;
-    padding:15px;
-    margin-top:10px;
-    border:none;
-    border-radius:10px;
-    background:#2f86ff;
-    color:white;
-    font-size:20px;
-    cursor:pointer;
-}
-
-#result{
-    margin-top:20px;
-    text-align:center;
-    font-size:24px;
-}
-
-.score{
-    margin-top:15px;
-    text-align:center;
-    font-size:18px;
-}
-
-.timer{
-    height:12px;
-    background:#333;
-    border-radius:50px;
-    overflow:hidden;
-    margin-bottom:20px;
-}
-
-.fill{
-    height:100%;
-    width:100%;
-    background:lime;
-    transition:.1s;
-}
-</style>
 </head>
+
 <body>
 
-<div class="card">
+<div id="particles"></div>
 
-<h1>🌟 Rainbow Krillion 🌟</h1>
+<div id="menu">
 
-<div class="timer">
-<div class="fill" id="fill"></div>
+<h1>🌟 RAINBOW KRILLION 🌟</h1>
+
+<p>
+The Rainbow Six Siege Knowledge Game
+</p>
+
+<button id="playBtn">
+Play Dive
+</button>
+
+<button>
+Statistics
+</button>
+
+<button>
+Collections
+</button>
+
 </div>
 
-<div class="question" id="question"></div>
+<div id="game" class="hidden">
 
-<input id="answer" placeholder="Enter a niche answer...">
+<div id="category"></div>
 
-<button onclick="submitAnswer()">
+<div id="timerBar">
+
+<div id="timerFill"></div>
+
+</div>
+
+<h2 id="question"></h2>
+
+<input
+id="answer"
+placeholder="Enter answer...">
+
+<button id="submitBtn">
 Submit
 </button>
 
 <div id="result"></div>
 
-<div class="score">
-Score:
-<span id="score">0</span>
+<div id="score">
+Score: 0
 </div>
 
 </div>
 
-<script>
+<script src="questions.js"></script>
+<script src="script.js"></script>
 
-const QUESTION_BANK = [
+</body>
+</html>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:
+Segoe UI,
+sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#081120,
+#12253f,
+#203b70
+);
+
+height:100vh;
+
+overflow:hidden;
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+#particles{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+background:
+radial-gradient(
+circle,
+rgba(255,255,255,.1),
+transparent
+);
+
+animation:
+floatBg 12s infinite linear;
+
+}
+
+@keyframes floatBg{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-30px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+#menu,
+#game{
+
+background:
+rgba(0,0,0,.45);
+
+backdrop-filter:
+blur(10px);
+
+padding:40px;
+
+border-radius:20px;
+
+width:800px;
+
+max-width:95%;
+
+text-align:center;
+
+}
+
+.hidden{
+display:none;
+}
+
+button{
+
+padding:15px;
+margin:10px;
+
+width:250px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+background:#2b8fff;
+
+color:white;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+background:#59a5ff;
+
+}
+
+#answer{
+
+padding:15px;
+
+width:90%;
+
+font-size:20px;
+
+margin-top:20px;
+
+border:none;
+
+border-radius:10px;
+
+}
+
+#timerBar{
+
+height:15px;
+
+background:#333;
+
+margin:20px 0;
+
+border-radius:50px;
+
+overflow:hidden;
+
+}
+
+#timerFill{
+
+height:100%;
+
+width:100%;
+
+background:lime;
+
+transition:.1s;
+
+}
+
+h1{
+
+font-size:56px;
+
+margin-bottom:25px;
+
+text-shadow:
+0 0 20px #00ffff;
+
+}
+const QUESTIONS = [
 
 {
-prompt:"Name a Rainbow Six Siege attacker",
+category:"Attackers",
+question:"Name a Rainbow Six Siege attacker",
+
+background:"attackers",
+
 answers:{
-ash:{pts:10,tier:"🫧 Plankton"},
-thermite:{pts:15,tier:"🫧 Plankton"},
-ace:{pts:30,tier:"🐟 Schooler"},
-zero:{pts:60,tier:"🦑 Rare"},
-grim:{pts:85,tier:"🏮 Deep Cut"},
-sens:{pts:100,tier:"🌟 One in a Krillion"},
-ram:{pts:100,tier:"🌟 One in a Krillion"}
+ash:{pts:10},
+thermite:{pts:15},
+buck:{pts:30},
+zero:{pts:60},
+grim:{pts:85},
+sens:{pts:100},
+ram:{pts:100}
 }
 },
 
 {
-prompt:"Name a Rainbow Six Siege defender",
+category:"Defenders",
+question:"Name a defender",
+
+background:"defenders",
+
 answers:{
-doc:{pts:10,tier:"🫧 Plankton"},
-rook:{pts:15,tier:"🫧 Plankton"},
-smoke:{pts:30,tier:"🐟 Schooler"},
-fenrir:{pts:85,tier:"🏮 Deep Cut"},
-thunderbird:{pts:60,tier:"🦑 Rare"},
-tubarão:{pts:100,tier:"🌟 One in a Krillion"}
+doc:{pts:10},
+rook:{pts:15},
+smoke:{pts:30},
+warden:{pts:60},
+fenrir:{pts:85},
+tubarao:{pts:100}
 }
 },
 
 {
-prompt:"Name a ranked map",
-answers:{
-oregon:{pts:10,tier:"🫧 Plankton"},
-clubhouse:{pts:15,tier:"🫧 Plankton"},
-border:{pts:30,tier:"🐟 Schooler"},
-bank:{pts:30,tier:"🐟 Schooler"},
-lair:{pts:85,tier:"🏮 Deep Cut"},
-nighthaven:{pts:100,tier:"🌟 One in a Krillion"}
-}
-},
+category:"Maps",
+question:"Name a ranked map",
 
-{
-prompt:"Name a defender gadget",
-answers:{
-barbedwire:{pts:10,tier:"🫧 Plankton"},
-camera:{pts:15,tier:"🫧 Plankton"},
-electroclaw:{pts:60,tier:"🦑 Rare"},
-prisma:{pts:85,tier:"🏮 Deep Cut"},
-konastation:{pts:100,tier:"🌟 One in a Krillion"}
-}
-},
+background:"maps",
 
-{
-prompt:"Name a weapon with Black Ice",
 answers:{
-mp5:{pts:10,tier:"🫧 Plankton"},
-r4c:{pts:20,tier:"🐟 Schooler"},
-ak12:{pts:30,tier:"🐟 Schooler"},
-arx200:{pts:85,tier:"🏮 Deep Cut"},
-tcsg12:{pts:100,tier:"🌟 One in a Krillion"}
+oregon:{pts:10},
+bank:{pts:15},
+clubhouse:{pts:30},
+border:{pts:60},
+lair:{pts:85},
+nighthaven:{pts:100}
 }
 }
 
 ];
+let score = 0;
 
-let questions=[];
-let current=0;
-let score=0;
+let currentQuestion = 0;
 
-function shuffle(arr){
-return [...arr].sort(()=>Math.random()-0.5);
+let gameQuestions = [];
+
+const menu =
+document.getElementById("menu");
+
+const game =
+document.getElementById("game");
+
+document
+.getElementById("playBtn")
+.addEventListener("click", startGame);
+
+function startGame(){
+
+menu.classList.add("hidden");
+
+game.classList.remove("hidden");
+
+gameQuestions =
+[...QUESTIONS]
+.sort(()=>Math.random()-.5)
+.slice(0,7);
+
+loadQuestion();
+
 }
-
-questions = shuffle(QUESTION_BANK).slice(0,7);
-
-const questionEl=document.getElementById('question');
-const resultEl=document.getElementById('result');
 
 function loadQuestion(){
 
-if(current>=questions.length){
-finishGame();
-return;
+let q =
+gameQuestions[currentQuestion];
+
+document
+.getElementById("category")
+.textContent =
+q.category;
+
+document
+.getElementById("question")
+.textContent =
+q.question;
+
 }
 
-questionEl.textContent=
-questions[current].prompt;
-
-document.getElementById('answer').value='';
-resultEl.innerHTML='';
-
-resetTimer();
-}
+document
+.getElementById("submitBtn")
+.addEventListener("click", submitAnswer);
 
 function submitAnswer(){
 
-const q=questions[current];
+let q =
+gameQuestions[currentQuestion];
 
-const answer=
-document.getElementById('answer')
+let answer =
+document
+.getElementById("answer")
 .value
-.trim()
 .toLowerCase()
-.replace(/\s/g,'');
+.trim();
 
 if(q.answers[answer]){
 
-const data=q.answers[answer];
+let pts =
+q.answers[answer].pts;
 
-score+=data.pts;
+score += pts;
 
-resultEl.innerHTML=
-`
-<h2>${data.tier}</h2>
-<h3>+${data.pts} points</h3>
-`;
+document
+.getElementById("result")
+.innerHTML =
+"✅ +" + pts;
 
 }else{
 
-resultEl.innerHTML=
-`
-<h2>❌ Miss</h2>
-<h3>0 points</h3>
-`;
+document
+.getElementById("result")
+.innerHTML =
+"❌ Miss";
+
 }
 
-document.getElementById('score').textContent=
-score;
+document
+.getElementById("score")
+.textContent =
+"Score: " + score;
 
-current++;
+currentQuestion++;
 
-setTimeout(loadQuestion,1800);
+if(
+currentQuestion >=
+gameQuestions.length
+){
+
+endGame();
+
+}else{
+
+loadQuestion();
+
 }
 
-function finishGame(){
+}
 
-let rank="Plankton";
+function endGame(){
 
-if(score>150) rank="Diver";
-if(score>250) rank="Scout";
-if(score>350) rank="Deep Explorer";
-if(score>500) rank="One In A Krillion";
-
-document.querySelector('.card').innerHTML=
+game.innerHTML=
 `
-<h1>🌟 Dive Complete 🌟</h1>
-
+<h1>Dive Complete</h1>
 <h2>Final Score: ${score}</h2>
-
-<h2>${rank}</h2>
-
-<p>Thanks for playing Rainbow Krillion</p>
 `;
-}
-
-let timer;
-let timeLeft=20;
-
-function resetTimer(){
-
-clearInterval(timer);
-
-timeLeft=20;
-
-timer=setInterval(()=>{
-
-timeLeft-=0.1;
-
-document.getElementById('fill').style.width=
-(timeLeft/20)*100+"%";
-
-if(timeLeft<=0){
-
-clearInterval(timer);
-
-current++;
-
-loadQuestion();
 
 }
-
-},100);
-
-}
-
-loadQuestion();
-
-</script>
-
-</body>
-</html>
