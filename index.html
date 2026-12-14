@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Rainbow Krillion</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:#121212;
+    color:white;
+    padding:20px;
+}
+.card{
+    max-width:700px;
+    margin:auto;
+    background:#222;
+    padding:20px;
+    border-radius:12px;
+}
+input{
+    width:300px;
+    padding:10px;
+    font-size:18px;
+}
+button{
+    padding:10px 20px;
+    font-size:18px;
+    cursor:pointer;
+}
+#result{
+    margin-top:20px;
+    font-size:24px;
+}
+</style>
+</head>
+<body>
+
+<h1>🌟 Rainbow Krillion 🌟</h1>
+<div class="card">
+    <h2 id="question"></h2>
+
+    <input id="answer" placeholder="Type answer here">
+    <br><br>
+
+    <button onclick="submitAnswer()">Submit</button>
+
+    <div id="result"></div>
+
+    <h3>Score: <span id="score">0</span></h3>
+</div>
+
+<script>
+
+const questions = [
+{
+prompt:"Name a Rainbow Six Siege attacker",
+answers:{
+ash:10,
+thermite:15,
+sledge:20,
+buck:30,
+grim:60,
+sens:100
+}
+},
+{
+prompt:"Name a Rainbow Six Siege defender",
+answers:{
+doc:10,
+rook:15,
+jager:20,
+smoke:30,
+thunderbird:60,
+fenrir:100
+}
+},
+{
+prompt:"Name a Ranked Map",
+answers:{
+oregon:10,
+clubhouse:15,
+bank:20,
+border:40,
+lair:80,
+nighthaven:100
+}
+}
+];
+
+let current=0;
+let score=0;
+
+function loadQuestion(){
+document.getElementById("question").innerText =
+questions[current].prompt;
+document.getElementById("answer").value="";
+document.getElementById("result").innerHTML="";
+}
+
+function submitAnswer(){
+
+const q = questions[current];
+
+const answer =
+document.getElementById("answer")
+.value
+.toLowerCase()
+.trim();
+
+if(q.answers[answer]){
+
+let points=q.answers[answer];
+
+score+=points;
+
+document.getElementById("result").innerHTML=
+"✅ Correct! +" + points + " points";
+
+}else{
+
+document.getElementById("result").innerHTML=
+"❌ Not in answer list";
+}
+
+document.getElementById("score").innerText=score;
+
+current++;
+
+if(current >= questions.length){
+
+setTimeout(()=>{
+document.querySelector(".card").innerHTML=
+"<h1>🎉 Game Over</h1>" +
+"<h2>Total Score: "+score+"</h2>";
+},1000);
+
+}else{
+
+setTimeout(loadQuestion,1000);
+
+}
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
